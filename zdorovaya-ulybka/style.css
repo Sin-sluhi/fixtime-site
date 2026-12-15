@@ -268,3 +268,149 @@ body .contact a.tel, body a.tel,body details a[href^="tel:"]{font-family:onest,A
 @media(max-width:1050px) and (min-width:761px){.visual .team-photo img{aspect-ratio:1.13}}
 @media(max-width:760px){.visual .team-photo img{aspect-ratio:1.22}.visual .twig{right:-7%;top:-9%}.visual .motion{bottom:2%;right:1%}}
 
+
+/* Логотип и название */
+header,footer{background:#e8eded}
+.logo{gap:12px;font:650 clamp(23px,1.9vw,29px)/1.14 onest,Arial,sans-serif;letter-spacing:-.055em;color:#063f43}
+.logo img{display:block;width:56px;height:56px;border-radius:50%;clip-path:circle(47%);flex-shrink:0}
+.logo small{font:500 10px/1.2 onest,Arial,sans-serif;letter-spacing:.31em;color:#007671;text-align:left;margin:6px 0 0 2px}
+.bar{gap:16px}
+.introduction{display:grid;grid-template-columns:42% 52%;gap:6%;align-items:center}
+.introduction h2{margin-top:20px}
+.introduction p{font-size:clamp(17px,1.42vw,21px);line-height:1.55;color:var(--dim);margin-bottom:20px}
+.staff{padding-top:clamp(38px,4vw,60px);border-top:1px solid var(--line);margin-top:clamp(50px,5vw,76px)}
+.staff .heading{align-items:baseline;margin-bottom:clamp(24px,2.7vw,42px)}
+.staff .heading span{font-size:1.25em;line-height:1}
+.members{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.6vw,28px)}
+.member{min-width:0}
+.headshot{position:relative;display:block;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:30% 6px 22% 6px;cursor:zoom-in;background:#d6e8e7}
+.headshot img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.headshot span{position:absolute;bottom:6%;right:8%;color:var(--ink);background:#fffffff2;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;font-size:20px;transition:background .3s,color .3s}
+.headshot:hover img{transform:scale(1.05)}
+.headshot:is(:hover,:focus-visible) span{background:var(--accent);color:white}
+.member h3{margin:19px 0 8px;font:500 clamp(16px,1.36vw,22px)/1.35 onest,Arial,sans-serif;letter-spacing:-.035em;color:var(--ink)}
+.member h3 strong{display:block;font:600 clamp(21px,1.76vw,27px)/1.25 onest,Arial,sans-serif;letter-spacing:-.035em;margin-bottom:2px}
+.member p{font-size:clamp(13px,1.03vw,16px);color:var(--dim);line-height:1.48}
+.entered .member{animation:floatIn .8s backwards}
+.entered .member:nth-child(2){animation-delay:.09s}
+.entered .member:nth-child(3){animation-delay:.18s}
+.entered .member:nth-child(4){animation-delay:.27s}
+.resumed .member{animation:none}
+dialog:has(.large){width:min(94vw,850px);border-radius:16px;background:#082f33;color:#fff}
+dialog:has(.large) .closeBtn{color:var(--ink);z-index:2}
+dialog #photo{width:100%;height:min(67dvh,740px);max-height:calc(94dvh - 142px);border-radius:0;background:#05282b;touch-action:pan-y pinch-zoom}
+.caption{padding:15px 10px 0;text-align:center;line-height:1.35}
+.caption strong{font-size:clamp(16px,2vw,20px);font-weight:550;letter-spacing:-.02em}
+.caption small{color:#b4efe6;display:block;margin-top:3px;font-size:14px}
+.caption small:empty{display:none}
+dialog .ctrl{margin:12px auto 16px}
+dialog .ctrl .round{border-color:#ffffff75}
+dialog .ctrl .round:hover{background:#ffffff30}
+@media(min-width:1051px) and (max-width:1220px){.logo{font-size:22px;gap:8px}.logo img{width:48px;height:48px}.bar{gap:10px}.bar nav{gap:14px;font-size:14px}.top-book{padding-inline:13px;font-size:14px}.logo small{font-size:9px}}
+@media(max-width:1050px){.logo img{width:50px;height:50px}.logo{gap:9px;font-size:23px}.logo small{font-size:9px}.introduction{grid-template-columns:40% 55%;gap:5%}.introduction h2{font-size:5.7vw}.members{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 5%}.member h3 strong{font-size:24px}.member h3{font-size:19px}.member p{font-size:15px}.headshot{aspect-ratio:5/6}}
+@media(max-width:760px){.logo{font-size:21px;gap:8px}.logo img{width:44px;height:44px}.logo small{font-size:8px;letter-spacing:.26em;margin:4px 0 0 1px}.bar{gap:8px}.introduction{display:block}.introduction h2{font-size:clamp(38px,9vw,55px);margin:14px 0 18px}.introduction h2 br{display:none}.introduction h2 em:before{content:' '}.introduction p{font-size:16px;margin-bottom:12px}.members{gap:28px 4%}.member h3{font-size:clamp(14px,3.8vw,19px);margin:12px 0 6px}.member h3 strong{font-size:clamp(18px,4.7vw,23px)}.member p{font-size:clamp(13px,3.3vw,15px)}.headshot{aspect-ratio:4/5}.headshot span{width:30px;height:30px;font-size:16px}.staff .heading{align-items:center}.staff h2{font-size:clamp(30px,8.2vw,44px)}.staff .heading .link{gap:6px;font-size:13px}.caption{padding:12px 8px 0}dialog #photo{height:min(119vw,65dvh)}dialog .ctrl{margin:10px auto 14px}dialog:has(.large) .closeBtn{width:34px;height:34px;right:9px;top:9px}}
+@media(max-width:400px){.logo{font-size:20px}.bar{gap:7px}.member h3{font-size:14px}}
+@media(max-width:365px){.logo{font-size:17px;gap:6px}.logo img{width:37px;height:37px}.logo small{font-size:7px}.staff .heading .link{font-size:12px}.staff .heading span{display:none}.member h3{font-size:13px}.member p{font-size:12px}.staff h2{font-size:27px}}
+
+
+/* Общие правила для двух вариантов шапки */
+header,.brand-row{background:#e2e5e6}
+.visual .team-photo img,.visual:before,.gallery .gallery-img,.gallery .gallery-img img,.members .headshot,.members .headshot img,dialog #photo{border-radius:0}
+.gallery .gallery-img:nth-child(2){margin-top:0}
+.gallery .gallery-img img{aspect-ratio:2/3}
+.visual .team-photo img{aspect-ratio:1.26;object-position:72% 50%}
+.visual:before{inset:-1.9% -1.6% 1.9% 1.6%}
+.visual .motion{bottom:3.6%;right:3.2%}
+.visual .twig{display:none}
+.visual a{bottom:3%;left:-8%;width:18%}
+@keyframes openArch{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.masthead{display:flex;align-items:center;gap:clamp(20px,2.1vw,36px);padding:clamp(12px,1.1vw,19px) 0}
+.masthead img{width:clamp(70px,7vw,109px);height:auto;flex-shrink:0;clip-path:circle(47%)}
+.masthead>span{display:flex;flex:1;align-items:baseline;justify-content:space-between;line-height:1.05;white-space:nowrap;letter-spacing:-.043em;font-size:min(4vw,60px);text-transform:uppercase}
+.masthead .practice{font-weight:400;color:#36575b;letter-spacing:-.036em}
+.masthead strong{font-weight:680;letter-spacing:-.044em;color:#007a75}
+.nav-row{background:#005e60;color:#fff;position:relative}
+.nav-row .bar{height:70px;gap:24px}
+.nav-row nav{gap:clamp(23px,3vw,54px);margin:0 auto 0 0;font-size:16px}
+.nav-row .top-phone{font-size:clamp(16px,1.35vw,21px);border:0}
+.nav-row .top-phone svg,.nav-row .top-phone span{display:block}
+.nav-row .top-phone svg{color:#b6f8ef;width:18px}
+.nav-row .top-book{color:#004848;background:#b9f5eb;border:0;height:45px;padding:0 23px}
+.nav-row .top-book:hover{background:white}
+.nav-row .top-phone:hover,.nav-row nav a:hover{color:#b9fff4}
+.nav-row :focus-visible{outline-color:#a8f3ec}
+.nav-row .hamburger{border-color:#ffffff75;color:white}
+.nav-row .hamburger:hover{background:#ffffff24}
+.double .cover{padding:clamp(38px,3.8vw,66px) 0}
+.double .bar .top-phone{width:auto}
+.double .copy .label{letter-spacing:.11em}
+.single .clinic-name{display:flex;align-items:center;gap:19px;color:#00736e;font-weight:650;font-size:clamp(28px,3.2vw,50px);line-height:1.08;letter-spacing:-.05em}
+.single .clinic-name:before{content:'';width:1.18em;height:2px;background:#179e95}
+.single .copy h1{font-size:clamp(58px,6.6vw,102px);margin-block:24px}
+.single .bar .logo{letter-spacing:-.045em}
+.single .bar .logo img{width:65px;height:65px}
+.single .bar .logo small{text-transform:uppercase;letter-spacing:.24em}
+.single .cover{padding-block:clamp(42px,4vw,72px)}
+@media(max-width:1180px){
+ .masthead>span{font-size:4.15vw}
+ .nav-row .bar{gap:19px}
+ .nav-row nav{font-size:15px;gap:2.4vw}
+}
+@media(min-width:941px) and (max-width:1050px){
+ .nav-row .hamburger{display:none}
+ .nav-row nav{display:flex;position:static;background:none;box-shadow:none;padding:0;min-width:0;gap:1.75vw}
+ .nav-row nav a{padding:0;font-size:14px}
+ .nav-row .top-book{padding-inline:16px}
+}
+@media(max-width:940px){
+ .nav-row .bar{height:64px;gap:16px}
+ .nav-row .top-book{margin-left:auto}
+ .nav-row nav{margin:0;color:var(--ink);gap:0;z-index:10}
+ .nav-row nav a:hover{color:var(--accent)}
+ .nav-row nav :focus-visible{outline-color:var(--accent)}
+ .masthead>span{font-size:4.04vw}
+ .double .copy .label{font-size:10px}
+ .single .copy h1{font-size:7vw}
+ .single .bar .logo img{width:54px;height:54px}
+ .single .clinic-name{gap:10px}
+}
+@media(max-width:760px){
+ .masthead{gap:14px;justify-content:center;padding-block:13px}
+ .masthead img{width:clamp(58px,16vw,86px)}
+ .masthead>span{display:grid;flex:0 1 auto;gap:4px;text-align:left;font-size:clamp(24px,6.65vw,42px);line-height:1.1}
+ .masthead .practice{font-size:.53em;letter-spacing:.21em;font-weight:500}
+ .masthead strong{letter-spacing:-.04em}
+ .nav-row .bar{gap:10px;height:59px}
+ .nav-row .top-book{display:flex;height:37px;font-size:14px;gap:6px;padding:0 15px}
+ .nav-row .top-phone{font-size:clamp(14px,3.85vw,18px);gap:7px}
+ .nav-row .top-phone svg{width:16px}
+ .nav-row .hamburger{height:36px;width:36px}
+ .single .clinic-name{justify-content:center;font-size:clamp(26px,7.3vw,38px)}
+ .single .clinic-name:before,.single .clinic-name:after{content:'';width:.7em;height:1px;background:#179e95}
+ .single .copy h1{font-size:min(14.1vw,80px);margin-block:17px}
+ .single .bar .logo img{width:48px;height:48px}
+ .double .cover,.single .cover{padding-block:32px 38px}
+ .visual .team-photo img{aspect-ratio:4/3}
+ .visual a{width:22%;bottom:4%;left:-6%}
+ .visual .motion{bottom:4%;right:3%}
+ .gallery .gallery-img span{width:30px;height:30px;right:9px;bottom:9px}
+}
+@media(max-width:425px){
+ .nav-row .top-phone svg{display:none}
+ .nav-row .top-book{font-size:13px;padding:0 12px}
+ .masthead{gap:10px}
+}
+@media(max-width:370px){
+ .nav-row .top-book svg{display:none}
+ .nav-row .top-book{padding:0 9px}
+ .nav-row .bar{gap:6px}
+ .nav-row .top-phone{font-size:13px}
+ .masthead>span{font-size:6.7vw}
+ .single .bar .logo img{width:43px;height:43px}
+ .single .clinic-name{font-size:24px}
+ .double .copy .label{font-size:9px}
+}
+@media(min-width:1181px){.masthead>span{font-size:min(4.34vw,65px)}}
+@media(min-width:941px) and (max-width:1180px){.masthead>span{font-size:4.45vw}}
+@media(min-width:761px) and (max-width:940px){.masthead>span{font-size:4.32vw}}
+

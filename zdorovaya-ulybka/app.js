@@ -54,17 +54,28 @@ function start(){
  steps.innerHTML='<h2>Что вы хотите <em>обсудить с врачом?</em></h2><p>Ответьте на два вопроса, чтобы найти нужный раздел.</p><div class="answers">'+options.map(([label],i)=>choose(label,'stage',i)).join('')+'</div>';
 }
 start();
-const photos=[$('.team-photo img'),$('[data-act="zoom:1"] img'),$('[data-act="zoom:2"] img')];
+const photos=[$('.team-photo img'),...document.querySelectorAll('.headshot img, .gallery-img img')];
 let current=0;
 function showTeam(index){
  current=(index+photos.length)%photos.length;
  const photo=photos[current];
- if(!dialog.open)modal('<img class="large" id="photo"><span id="modal-title" hidden></span>'+$('#gallery-tools').innerHTML);
+ if(!dialog.open)modal('<img class="large" id="photo"><div class="caption" aria-live="polite"><strong id="modal-title"></strong><small id="role"></small></div>'+$('#gallery-tools').innerHTML);
  $('#photo').src=photo.src;
  $('#photo').alt=photo.alt;
  $('#modal-title').textContent=photo.alt;
+ $('#role').textContent=photo.parentElement.dataset.role||'';
  $('#counter').textContent=String(current+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');
 }
+let touch;
+dialog.addEventListener('touchstart',e=>{
+ touch=dialog.open&&e.target.id==='photo'&&e.touches.length===1?e.touches[0]:null;
+},{passive:true});
+dialog.addEventListener('touchend',e=>{
+ if(!touch||!dialog.open||!$('#photo'))return;
+ const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
+ if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)showTeam(current+(dx<0?1:-1));
+ touch=null;
+},{passive:true});
 dialog.addEventListener('keydown',e=>{
  if(!dialog.open||!$('#photo'))return;
  if(e.key==='ArrowRight')showTeam(current+1);
