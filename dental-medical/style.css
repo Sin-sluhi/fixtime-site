@@ -99,7 +99,7 @@ details .link{margin:18px 0 28px}.note{font-size:14px;color:var(--dim);margin-to
 .about{background:#ebf5ff;padding:5%;border-radius:34px;display:grid;grid-template-columns:1.1fr 1fr;gap:7%;align-items:center}
 .about h2{margin-top:12px}.about p{margin:20px 0;color:#3b536e}.quote{background:white;border-radius:25px;padding:9%}
 .quote span{font-size:85px;line-height:.7;color:var(--accent);font-weight:800;display:block}.quote p{margin-top:0;font-size:18px;color:var(--ink)}
-.contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:30px}
 .contacts>div{border:1px solid var(--line);border-radius:22px;display:grid;justify-items:start;gap:12px;padding:26px}.contacts h3{font-size:22px}.contacts .tel{font-size:19px}
 dialog h2{font-size:33px}dialog .tel .icon{color:white}dialog .cta{margin-top:20px}.numbers{margin:26px 0 12px}
 #choice:empty{display:none}#choice{color:var(--accent);font-weight:700}
@@ -109,7 +109,7 @@ input{display:block;width:100%;padding:15px 17px;border:1px solid #aebed0;border
 .result img{width:42px;border-radius:50%}.result small{display:block;color:var(--dim);font-weight:500}
 .portrait{width:128px;border-radius:18px;margin-bottom:16px}
 @media(max-width:1180px){.logo{font-size:20px}.hero{width:96%}.inside{padding-left:4%}.inside p{width:88%}.card{padding:19px}.contacts>div{padding:20px}}
-@media(max-width:980px){.inside .cta{font-size:14px;padding:0 17px;height:50px;gap:10px}.team-tile{padding:10px 14px;gap:10px}.team-tile img{width:38px;height:38px}.inside p{width:85%;font-size:16px}.grid{grid-template-columns:1fr 1fr}.art{max-width:160px}.card{font-size:23px}.person{flex-basis:31%}.about{gap:4%}.contacts{grid-template-columns:1fr 1fr}.contacts>div:first-child{grid-column:span 2}.inside .actions{gap:8px}.inside{padding-block:44px}}
+@media(max-width:980px){.inside .cta{font-size:14px;padding:0 17px;height:50px;gap:10px}.team-tile{padding:10px 14px;gap:10px}.team-tile img{width:38px;height:38px}.inside p{width:85%;font-size:16px}.grid{grid-template-columns:1fr 1fr}.art{max-width:160px}.card{font-size:23px}.person{flex-basis:31%}.about{gap:4%}.inside .actions{gap:8px}.inside{padding-block:44px}}
 @media(max-width:760px){.logo{font-size:18px;gap:6px}.logo small{font-size:9.5px}.hero{width:94%;border-radius:25px;background:linear-gradient(#e9f4ff,#cee5fc)}.inside{padding:28px 5.5% 0;width:100%}
 .hero .eyebrow{font-size:12px;padding:6px 12px}h1{font-size:clamp(33px,10.15vw,62px);margin:18px 0 15px}.inside p{width:100%;font-size:15px}
 .inside .actions{margin-top:22px}.inside .cta{padding:0 16px;font-size:14px}.inside .light{padding:0 14px}
@@ -117,7 +117,7 @@ input{display:block;width:100%;padding:15px 17px;border:1px solid #aebed0;border
 .hero{display:flex;flex-direction:column}.inside{order:-1;padding-bottom:5px}.team-tile{bottom:15px;right:14px;padding:8px 12px;border-radius:16px;font-size:11px}.team-tile b{font-size:14px}.team-tile .icon{margin:0}.team-tile img{width:35px;height:35px}
 .grid{gap:10px}.card{padding:16px;font-size:clamp(16px,4.55vw,21px);border-radius:18px;min-height:clamp(152px,41vw,185px)}.art{width:65%;max-width:134px;right:-3%;bottom:-2%}.card .round{width:32px;height:32px;font-size:13px;left:13px;bottom:16px}
 h2{font-size:clamp(27px,7vw,36px)}.heading>.actions .round{width:38px;height:38px}summary{font-size:18px}.price{font-size:14px}
-.person{flex-basis:63%}.rail{gap:13px}.person b{font-size:18px}.about,.contacts{grid-template-columns:1fr;gap:18px}.about{padding:26px 19px;border-radius:20px}.quote{padding:26px 18px}.quote p{font-size:16px}.contacts>div:first-child{grid-column:auto}
+.person{flex-basis:63%}.rail{gap:13px}.person b{font-size:18px}.about,.contacts{grid-template-columns:1fr;gap:18px}.about{padding:26px 19px;border-radius:20px}.quote{padding:26px 18px}.quote p{font-size:16px}
 }
 @media(max-width:420px){.inside .light{display:none}.inside .cta{padding:0 23px}.top-phone{display:none}.logo{font-size:17px}.bar{gap:6px}.hero h1{letter-spacing:-.06em}.heading .link{font-size:13px}.heading{gap:5px}.card{padding:14px 10px}.hero .cta{width:100%}}
 @media(max-width:355px){.heading .link svg{display:none}.logo small{font-size:8px}.logo img{width:33px}.bar .round{width:35px;height:35px}.heading h2{font-size:24px}.card{font-size:15px}}
