@@ -54,8 +54,22 @@ function start(){
  steps.innerHTML='<h2>Что вы хотите <em>обсудить с врачом?</em></h2><p>Ответьте на два вопроса, чтобы найти нужный раздел.</p><div class="answers">'+options.map(([label],i)=>choose(label,'stage',i)).join('')+'</div>';
 }
 start();
-const photo=$('#photo'),images=['Команда у стойки регистрации','Врач в холле клиники','Специалист у стойки регистрации'];
+const photos=[$('.team-photo img'),$('[data-act="zoom:1"] img'),$('[data-act="zoom:2"] img')];
 let current=0;
+function showTeam(index){
+ current=(index+photos.length)%photos.length;
+ const photo=photos[current];
+ if(!dialog.open)modal('<img class="large" id="photo"><span id="modal-title" hidden></span>'+$('#gallery-tools').innerHTML);
+ $('#photo').src=photo.src;
+ $('#photo').alt=photo.alt;
+ $('#modal-title').textContent=photo.alt;
+ $('#counter').textContent=String(current+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');
+}
+dialog.addEventListener('keydown',e=>{
+ if(!dialog.open||!$('#photo'))return;
+ if(e.key==='ArrowRight')showTeam(current+1);
+ if(e.key==='ArrowLeft')showTeam(current-1);
+});
 function action(key,i){
  switch(key){
   case 'all':
@@ -69,10 +83,9 @@ function action(key,i){
   case 'answer':
    steps.innerHTML=`<h2>Ваш раздел — <em>${list[i][0].toLowerCase()}</em></h2><p>${list[i][1]}</p><div class="actions">${call(i)}<button class="link" data-act="restart">Начать заново</button></div>`;break;
   case 'restart':start();break;
-  case 'next':case 'back':
-   current=(current+(key==='next'?1:2))%3;
-   photo.src='clinic'+(7+current)+'.webp';photo.alt=images[current];$('#counter').textContent='0'+(current+1)+' / 03';break;
-  case 'zoom':modal(`<img class="large" src="${photo.getAttribute('src')}" alt="${photo.alt}"><span id="modal-title" hidden>${photo.alt}</span>`);break;
+  case 'next':showTeam(current+1);break;
+  case 'back':showTeam(current-1);break;
+  case 'zoom':showTeam(i);break;
  }
 }
 
