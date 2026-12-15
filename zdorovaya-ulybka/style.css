@@ -128,3 +128,92 @@ h2{font-size:clamp(36px,9vw,54px)}.band{padding:36px 0}.band .heading{align-item
 }
 @media(max-width:400px){.copy .actions{gap:12px}.copy .cta{font-size:13px;padding:0 13px;gap:8px}.copy .link{font-size:13px;gap:6px}.band .heading .link svg{display:none}.direction{font-size:15px;gap:6px}.direction svg{width:30px}.bar .logo{font-size:20px;gap:4px}.logo img{width:34px}.bar .round,.top-phone{height:35px;width:35px}.band h2{font-size:30px}.contact .tel{font-size:29px}}
 @media(max-width:350px){.direction{font-size:14px}.direction svg{width:26px}.bar .logo{font-size:19px}.copy .actions{flex-direction:column}.copy .cta{width:90%}.band .link{font-size:12px}}
+
+.motion{position:absolute;z-index:3;display:grid;place-items:center;right:24px;top:24px;width:38px;height:38px;background:#ffffffbc;color:var(--ink);border-radius:50%;border:1px solid #fff9;backdrop-filter:blur(8px)}
+.motion:hover{background:#fff;transform:scale(1.09)}.motion svg{width:16px}
+.motion .play,.still .motion .stop{display:none}.still .motion .play{display:block}
+.sketch{pointer-events:none;position:absolute;overflow:visible}
+@keyframes drawInk{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes floatIn{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes showInfo{from{opacity:.3;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .sketch path{stroke-dasharray:1;animation:drawInk 1.25s .4s ease both}
+ .reveal.entered{animation:floatIn .8s cubic-bezier(.15,.7,.25,1) both}
+ .reveal:not(.entered){opacity:0}
+}
+html.still *,html.still ::before,html.still ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.still .reveal{opacity:1}
+@media(max-width:760px){.motion{right:15px;top:16px;width:34px;height:34px}}
+@media print{.reveal{opacity:1!important}.motion{display:none}}
+html.resumed .reveal.entered,html.resumed .inside>*,html.resumed .cover .copy>*,html.resumed .cover h1>*,html.resumed .visual img,html.resumed .visual a,html.resumed .team-tile,html.resumed .open-flower .bud,html.resumed .go>*,html.resumed .go:before,html.resumed .card,html.resumed .sketch:not(.heart) path{animation:none}
+
+
+.visual .motion{background:#ffffff80;border-color:#264c3830;top:auto;bottom:15px;right:15px}
+.visual .twig{width:26%;top:0;right:-5%;color:#748661;stroke-width:1.55;transform:rotate(12deg)}
+.twig path{animation-delay:1s;animation-duration:1.55s}
+@keyframes openArch{from{clip-path:inset(100% 0 0 0 round 50% 50% 0 0)}to{clip-path:inset(0 0 0 0 round 50% 50% 0 0)}}
+@keyframes typeset{from{opacity:0;transform:translateY(75%) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes unfold{from{transform:rotate(-30deg) scale(.05);opacity:.2}to{transform:none;opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathing{0%,100%{transform:scale(.97) rotate(-1deg)}50%{transform:scale(1.02) rotate(1deg)}}
+@keyframes arrive{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.cover .copy h1>span,.cover .copy h1>em{display:inline-block;animation:typeset .95s cubic-bezier(.15,.82,.22,1) both}
+.cover .copy h1>em{animation-delay:.15s}
+.copy p,.copy .actions{animation:arrive .85s .45s backwards}
+.copy .actions{animation-delay:.62s}
+.visual img{animation:openArch 1.22s cubic-bezier(.19,.8,.2,1) backwards}
+.visual a{animation:unfold .9s .78s backwards}
+.visual .seal{animation:spin 42s linear infinite}
+.visual a:hover .seal{animation-play-state:paused}
+.label svg{animation:spin 13s linear infinite}
+.garden{display:grid;grid-template-columns:46% 46%;justify-content:space-between;align-items:center}
+.band .heading{margin-bottom:28px}
+.blossom{position:relative;width:100%;margin-left:-2%;touch-action:manipulation}
+.blossom>svg{width:100%;overflow:visible;display:block}
+.bud,.corolla{fill:none;stroke:#e5efb9;stroke-width:1}
+.corolla{animation:spin 36s linear infinite}
+.track{stroke:#dbeabf45;stroke-width:1;fill:none;stroke-dasharray:3 5}
+.bud{stroke:#c6e1ab;transition:stroke .35s}
+.bud path:not(.hit){transition:transform .65s cubic-bezier(.2,.8,.2,1),fill .35s;transform-origin:0 -40px;transform:scale(.8,.92)}
+.bud path.fill{fill:#64936417;stroke-width:.7}
+.bud.selected path:not(.hit),.bud.hover path:not(.hit){transform:scale(1)}
+.bud.selected{stroke:#f9f4b5}.bud.selected .fill{fill:#d7e18859}
+.bud circle{fill:#193e32;transition:fill .3s;stroke:#dcf2c276}
+.bud text{font:400 14px onest,sans-serif;stroke:none;fill:#f4f4d0}
+.bud.selected circle,.bud.hover circle{fill:#eaf1bb}
+.bud.selected text,.bud.hover text{fill:#16382d}
+.bud.hover{stroke:#fffde8}
+.hit{fill:transparent;stroke:none;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){
+ .open-flower .bud{animation:unfold 1.06s calc(.085s * var(--i)) cubic-bezier(.15,.76,.25,1.15) backwards}
+ .open-flower .blossom>svg{animation:breathing 9s 1.8s ease-in-out infinite}
+ .band:not(.open-flower) .bud{opacity:0}.still .band .bud{opacity:1}
+}
+.picks{display:grid;grid-template-columns:1fr 1fr;column-gap:7%;margin:0 0 30px}
+.picks button{display:flex;align-items:center;gap:14px;font-size:clamp(16px,1.42vw,22px);padding:13px 0;border-bottom:1px solid #fcffdd42;line-height:1.3}
+.picks button small{font-size:12px;color:#cad9b8;letter-spacing:.05em}
+.picks button[aria-pressed=true],.picks button:hover{color:#eef2ab;border-color:#eef2ab}
+.picks button[aria-pressed=true]:after{content:'✳';margin-left:auto;font-size:16px}
+.flower-info h3{font-size:clamp(34px,3vw,48px);color:var(--lime)}
+.flower-info p{max-width:34em;min-height:5em;margin:14px 0 20px;color:#e4ecdf;line-height:1.65}
+.flower-info article{animation:showInfo .48s}
+.flower-info .cta{height:51px;background:var(--lime);color:var(--ink)}.flower-info .cta:hover{background:white}
+.band :focus-visible{outline-color:var(--lime)}
+.visit h2{margin:24px 0 45px}
+.visits{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;position:relative}
+.visits:before{content:'';position:absolute;top:24px;left:0;right:0;height:1px;background:#a5ac96;transform-origin:left center}
+@keyframes stretch{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.visits.go:before{animation:stretch 1.8s both}
+.visits article{position:relative}
+.visits.go article{animation:floatIn .85s backwards}.visits.go article:nth-child(2){animation-delay:.27s}.visits.go article:nth-child(3){animation-delay:.54s}
+.visits small{display:grid;width:48px;height:48px;border-radius:100%;place-content:center;background:#e4ead5;position:relative;font-size:15px}
+.visits h3{margin:22px 0 14px}.visits p{color:var(--dim)}
+.visit{padding-bottom:clamp(50px,6vw,95px);border-bottom:1px solid var(--line)}
+@media(max-width:1050px){.garden{grid-template-columns:44% 52%}.picks button{font-size:16px;gap:8px}.flower-info p{font-size:15px;min-height:6.6em}.picks{column-gap:6%}.visual .twig{right:-2%}.bud text{font-size:16px}}
+@media(max-width:760px){.garden{display:block}.blossom{margin:0 auto 15px;width:min(95%,390px)}.bud text{font-size:17px}
+.picks{gap:0 6%;margin:0 0 24px}.picks button{padding:10px 0;font-size:15px}.picks button small{font-size:10px}
+.flower-info h3{font-size:32px}.flower-info p{margin:12px 0 18px;font-size:15px}.flower-info .cta{width:100%}.visual .twig{right:-8%;top:-2%}.visual .motion{bottom:10px;right:10px}
+.visit h2{margin:16px 0 26px}.visits{display:flex;flex-direction:column;gap:28px}.visits article{padding-left:58px}.visits small{width:40px;height:40px;position:absolute;left:0;top:0}.visits h3{margin:4px 0 10px}.visits p{font-size:15px}.visits:before{left:20px;bottom:10px;height:auto;width:1px}.visits.go:before{animation:none}
+}
+@media(max-width:370px){.picks button{font-size:14px;gap:5px}.picks button[aria-pressed=true]:after{font-size:11px}.flower-info h3{font-size:29px}}
+

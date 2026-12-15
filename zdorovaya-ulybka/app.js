@@ -41,7 +41,6 @@ const list=[
  ['Лечение травм','Для записи после травмы зуба позвоните в клинику и уточните время срочного приёма.']
 ];
 const di=$('.top-book svg').outerHTML;
-$('#directions').innerHTML=list.slice(0,4).map(([name,_,d],i)=>`<button data-act="detail:${i}" class="direction"><svg aria-hidden="true" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${d}"/></svg>${name}</button>`).join('');
 const options=[
  ['Проверить зубы',[['Плановый осмотр',6],['Первая консультация',4],['Профессиональная чистка',3]]],
  ['Восстановить зубы',[['Обсудить пломбу',0],['Узнать о протезировании',1],['Записаться после травмы',7]]],
@@ -76,3 +75,56 @@ function action(key,i){
   case 'zoom':modal(`<img class="large" src="${photo.getAttribute('src')}" alt="${photo.alt}"><span id="modal-title" hidden>${photo.alt}</span>`);break;
  }
 }
+
+const root=document.documentElement;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduced.matches;
+function applyMotion(){
+ root.classList.toggle('still',paused);
+ document.querySelectorAll('.motion').forEach(button=>{
+  button.title=paused?'Включить анимацию':'Приостановить анимацию';
+  button.setAttribute('aria-label',button.title);
+ });
+ document.dispatchEvent(new Event('motionmode'));
+}
+document.querySelectorAll('.motion').forEach(button=>button.onclick=()=>{paused=!paused;applyMotion()});
+reduced.addEventListener('change',()=>{paused=reduced.matches;applyMotion()});
+applyMotion();
+function observe(el,fn,margin='0px'){
+ if(!('IntersectionObserver' in window)){fn(true);return}
+ const io=new IntersectionObserver(entries=>fn(entries[0].isIntersecting),{rootMargin:margin});
+ io.observe(el);
+}
+document.querySelectorAll('.block,.band').forEach(el=>{
+ el.classList.add('reveal');
+ observe(el,visible=>{if(visible)el.classList.add('entered')},'0px 0px 10px');
+});
+
+document.addEventListener('motionmode',()=>root.classList.add('resumed'));
+
+(()=>{
+ const petals=document.querySelectorAll('.bud'), picks=document.querySelectorAll('[data-pick]'), info=$('.flower-info');
+ function setFlower(index){
+  petals.forEach((g,i)=>g.classList.toggle('selected',i===index));
+  picks.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  const [name,description]=list[index];
+  info.innerHTML=`<article><h3>${name}</h3><p>${description}</p>${call(index)}</article>`;
+ }
+ petals.forEach((g,i)=>{
+  g.querySelector('.hit').addEventListener('click',()=>setFlower(i));
+  picks[i].onclick=()=>setFlower(i);
+  for(const el of [picks[i],g]){
+   el.onpointerenter=()=>g.classList.add('hover');
+   el.onpointerleave=()=>g.classList.remove('hover');
+  }
+ });
+ setFlower(0);
+ let af=0;
+ function scrollSeal(){
+  af=0;
+  if(scrollY<innerHeight*1.6&&!paused)$('.visual a').style.transform='rotate('+(-18+scrollY*.27)+'deg)';
+ }
+ addEventListener('scroll',()=>{if(!af)af=requestAnimationFrame(scrollSeal)},{passive:true});
+ observe($('.blossom'),on=>{if(on)$('#services').classList.add('open-flower')},'0px 0px -5%');
+ observe($('.visits'),on=>{if(on)$('.visits').classList.add('go')});
+})();
