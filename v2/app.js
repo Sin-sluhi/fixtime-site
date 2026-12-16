@@ -130,7 +130,9 @@ function script(path){
  return loaded.get(path);
 }
 all('[data-pc]').forEach(button=>button.onclick=async()=>{
- const p=models[Number(button.dataset.pc)],ticket=++token;
+ const printer=button.dataset.pc==='centauri';
+ const p=printer?['centauri','ELEGOO Centauri Carbon 2 Combo']:models[Number(button.dataset.pc)],ticket=++token;
+ $('.viewtitle .tag',viewer).textContent=printer?'3D-принтер':'Обзор сборки';
  $('.prev',viewer).textContent='Влево';$('.next',viewer).textContent='Вправо';
  $('#vname').textContent=p[1];
  const photo=new Image();photo.src='assets/'+p[0]+'.webp';photo.alt=p[1];canvas.replaceChildren(photo);
@@ -139,7 +141,7 @@ all('[data-pc]').forEach(button=>button.onclick=async()=>{
   if(token!==ticket)return;
   live?.dispose();live=null;canvas.replaceChildren(photo);let angle=0;
   $('.prev',viewer).textContent='Назад';$('.next',viewer).textContent='Далее';
-  rotate=dir=>{angle=(angle+dir+3)%3;photo.src='assets/'+p[0]+['','-side','-top'][angle]+'.webp';enter(photo,0,dir*22);status3.textContent=['Общий вид','Вид сбоку','Вид сверху'][angle]+' · '+(angle+1)+' / 3'};
+  rotate=dir=>{angle=(angle+dir+3)%3;photo.src='assets/'+p[0]+['','-side','-top'][angle]+'.webp';enter(photo,0,dir*22);status3.textContent=['Общий вид',printer?'Вид спереди':'Вид сбоку',printer?'Вид справа':'Вид сверху'][angle]+' · '+(angle+1)+' / 3'};
   rotate(0)
  }
  try{

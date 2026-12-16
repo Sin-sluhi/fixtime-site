@@ -1,0 +1,55 @@
+/* Two strands and an independent snowfall layer. None of them handle input. */
+#snowfield,.festoon{pointer-events:none;user-select:none;position:absolute;left:0;right:0;width:100%;overflow:hidden;contain:strict}
+#snowfield{position:fixed;inset:0;z-index:6;height:100%;display:block}
+.festoon{height:56px;top:calc(100% - 1px);z-index:2;--cable:#243a6f}
+footer{position:relative}
+footer .festoon{top:0}
+[data-theme=dark] .festoon{--cable:#849cd8}
+.festoon>svg{width:100%;height:100%;display:block;position:absolute;inset:0;stroke:var(--cable);stroke-width:1.55}
+.festoon i{position:absolute;display:block;width:10px;height:15px;transform-origin:50% 0;transform:translateX(-50%) rotate(var(--angle));border-radius:48% 48% 55% 55% / 65% 65% 44% 44%;background:radial-gradient(ellipse at 42% 65%,white 2%,var(--light) 44%,var(--hue) 77%);border:1px solid var(--hue);box-shadow:0 0 5px var(--light),0 0 13px 3px color-mix(in srgb,var(--hue) 46%,transparent);animation:glow 3.8s var(--lag) ease-in-out infinite}
+.festoon i:before,.festoon i:after{content:'';position:absolute}
+.festoon i:before{width:7px;top:-5px;height:6px;border-radius:1.6px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#1c2546,#4a6486 60%,#121e3a)}
+.festoon i:after{inset:-14px -14px -16px;background:radial-gradient(closest-side,var(--light),transparent);opacity:.28;z-index:-1}
+@keyframes glow{0%,100%{opacity:.83;box-shadow:0 0 4px var(--light),0 0 9px color-mix(in srgb,var(--hue) 48%,transparent)}42%{opacity:1;box-shadow:0 0 7px var(--light),0 0 15px 3px color-mix(in srgb,var(--hue) 64%,transparent)}}
+html[data-winter=on]{scroll-padding-top:calc(var(--head) + 40px)}
+[data-winter=on] .stage{padding-top:max(64px,4.4vw)}
+[data-winter=on] .intro,[data-winter=on] .detail{padding-top:clamp(72px,6.1vw,110px)}
+[data-winter=on] .bottom{padding-top:clamp(68px,6vw,104px)}
+#menu .season-switch{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--tint);display:flex;align-items:center;width:100%;padding:12px 16px;gap:12px;font-size:15px;font-weight:550;text-align:left}
+.season-switch svg{color:var(--accent);width:24px;height:24px;stroke-width:1.65}
+.season-switch i{display:block;width:42px;height:25px;border-radius:30px;margin-left:auto;background:var(--muted);padding:3px;transition:background .28s;flex:none}
+.season-switch i:after{content:'';display:block;width:19px;height:19px;border-radius:50%;background:white;transition:transform .32s var(--ease)}
+.season-switch[aria-checked=true] i{background:var(--blue)}
+.season-switch[aria-checked=true] i:after{transform:translateX(17px)}
+#menu nav{margin-block:1.15em}
+#menu nav a:not(.brand,.tel){padding-block:.8em}
+#menu::-webkit-scrollbar{width:5px}
+#menu::-webkit-scrollbar-thumb{background:var(--line);border-radius:16px}
+@media(max-width:740px){
+ .festoon{height:43px}.festoon i{width:8px;height:12px}.festoon i:before{width:6px;top:-4px;height:5px}
+ [data-winter=on] .stage{padding-top:46px}
+ [data-winter=on] .intro,[data-winter=on] .detail{padding-top:50px}
+ [data-winter=on] .bottom{padding-top:56px}
+ #menu .season-switch{font-size:14px;padding-inline:12px;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.festoon i{animation:none}}
+@media print{.festoon,#snowfield,.season-switch{display:none!important}}
+/* Centauri */
+.tile:nth-child(4) .centauri{height:105%;width:48%;right:1%;bottom:-1%;transform:rotate(0)}
+.tile:nth-child(4) p{max-width:51%;text-wrap:balance}
+.pg-print .intro .centauri{animation:printerFloat 9s infinite ease-in-out;transform-origin:center}
+@keyframes printerFloat{0%,100%{transform:translateY(-1%)}50%{transform:translateY(1.7%)}}
+.pg-print .intro p strong{color:var(--ink);font-weight:655}
+.pg-print #vname{font-size:clamp(19px,2.1vw,32px);max-width:95%}
+@media(max-width:740px){
+ .pg-print .intro .centauri{max-height:min(80vw,364px)}
+ .pg-print .intro .signal{height:70vw}
+ .pg-print .intro .actions{gap:9px}
+ .pg-print .intro .btn{gap:.7em}
+}
+@media(max-width:380px){
+ .pg-print .intro .btn{font-size:13px;padding-inline:1.12em}
+ .tile:nth-child(4) p{font-size:14px}
+}
+@media(hover:hover){.tile:nth-child(4):hover .centauri{transform:rotate(4deg) translateX(-3%) scale(1.035)}}
+
