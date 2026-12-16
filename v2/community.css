@@ -1,0 +1,91 @@
+/* Workshop services */
+.service{display:grid;grid-template-columns:58% 42%;isolation:isolate;position:relative;overflow:hidden;border-radius:var(--round);align-items:center;color:#08102c;--accent:#143dff}
+.service.visit{margin-top:clamp(14px,1.45vw,26px);background:radial-gradient(ellipse at 87% 14%,#b4d2ff,transparent 58%),linear-gradient(130deg,#edf4ff,#cbdcff)}
+[data-theme=dark] .service.visit{background:linear-gradient(112deg,#eef4ff,#b9d1ff)}
+.service-copy{padding:clamp(32px,3.8vw,66px) 0 clamp(32px,3.8vw,66px) clamp(30px,3.8vw,66px)}
+.service-copy h2{font-size:clamp(30px,3vw,54px);max-width:18em;letter-spacing:-.042em}
+.service-copy p{color:#384668;margin:1.1em 0 1.65em;max-width:48ch;font-size:clamp(16px,1.21vw,21px)}
+.service .btn{gap:.7em}
+.service .btn:not(.white):hover{background:#07112f;color:white}
+.service-art{position:relative;width:100%;height:100%;isolation:isolate;pointer-events:none}
+.service-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(7px 24px 18px #021f8b38);animation:drift 6.4s ease-in-out infinite}
+.service-art:before{content:'';position:absolute;inset:-12% 0 -12% -18%;background:radial-gradient(circle,#1945ff 1.25px,transparent 1.6px) center/10px 10px;opacity:.38;mask-image:radial-gradient(ellipse at 56% 50%,#000 10%,transparent 68%)}
+.service-art .pixel{position:absolute;width:clamp(15px,1.7vw,32px);left:14%;top:20%;color:#1842ff;animation:blink 6s var(--ease) infinite}
+.service-art .pixel:last-child{left:84%;width:clamp(11px,1.1vw,20px);top:77%;color:#fff;animation-delay:-2.2s}
+@keyframes drift{0%,100%{transform:translateY(-1%) rotate(-5deg)}50%{transform:translateY(2%) rotate(-2deg)}}
+.help-wrap{margin-block:clamp(45px,5vw,95px)}
+.pg-build .help-wrap{margin-top:0}
+.charity{color:#fff;background:radial-gradient(ellipse at 94% 90%,#285dff,transparent 55%),linear-gradient(109deg,#060d2a,#132c97);--accent:#a9d8ff}
+.charity .service-copy p{color:#deeaff;max-width:51ch}
+.charity .service-art:before{background-image:radial-gradient(circle,#b8e4ff 1.35px,transparent 1.6px);opacity:.52}
+.charity .service-art img{width:85%;height:87%;margin:auto;filter:drop-shadow(3px 25px 24px #04042970)}
+.charity .service-art .pixel{color:#ff7399;left:9%}
+.charity .service-art .pixel:last-child{left:86%;color:#8fddff;top:24%}
+.charity .btn .mark-heart{color:#ec2858}
+.charity .btn:hover{color:#0a1435;background:#ecf3ff}
+.service-shortcuts{display:flex;gap:12px 36px;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:1.3em}
+.service-shortcuts button{display:inline-flex;align-items:center;gap:.75em;text-align:left;min-height:44px;font-weight:560}
+.service-shortcuts button:hover{color:var(--accent)}
+.service-shortcuts svg{color:var(--accent)}
+.service-shortcuts .mark-heart{color:#ef3966;width:1.5em;height:1.5em}
+.service-shortcuts button:hover svg,.charity .btn:hover svg{animation:heartBeat .7s ease}
+@keyframes heartBeat{25%,65%{transform:scale(1.19)}45%,100%{transform:scale(1)}}
+#service-form{padding:clamp(22px,2.4vw,36px);width:min(94%,600px);font-size:16px;scrollbar-width:thin}
+#service-form .tag{font-size:12px;margin:0 0 12px}
+#service-form h2{font-size:clamp(23px,2vw,32px);padding-right:25px}
+#service-form legend,#service-form label{font-size:15px;display:block}
+#service-form fieldset{margin:0 0 14px}
+.modes{display:grid;grid-template-columns:1fr 1fr;border-radius:17px;background:var(--tint);padding:4px;margin-top:6px;gap:4px}
+.modes label{position:relative;cursor:pointer}
+.modes input{position:absolute;opacity:0;width:1px;height:1px}
+.modes span{display:flex;height:100%;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.4em .25em;border-radius:14px;line-height:1.2;transition:background .28s,color .28s}
+.modes input:checked+span{background:var(--blue);color:#fff;box-shadow:0 4px 12px #163ade29}
+.modes input:focus-visible+span{outline:3px solid #009ef1;outline-offset:1px}
+#service-form input[type=text],#service-form textarea{display:block;width:100%;background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:.7em .85em;margin:6px 0 14px;min-height:44px;line-height:1.4;color:var(--ink);font-size:16px}
+#service-form [hidden]{display:none}
+#service-form p{font-size:14px;line-height:1.4;max-width:none;margin:12px 0}
+#service-form .tel{margin-top:10px}
+#service-form .btn{min-height:48px;gap:.66em}
+#service-form output:empty{display:none}
+#service-form output{font-size:14px}
+#service-form input::placeholder,#service-form textarea::placeholder{color:var(--muted);opacity:.9}
+#menu nav a[href*="#"]{overflow-wrap:anywhere}
+@media(max-width:940px){
+ .service-copy h2{font-size:clamp(26px,3.6vw,32px)}
+ .service-copy p{font-size:15px}
+ .service-art .pixel{left:10%;top:16%}
+}
+@media(max-width:740px){
+ .service{grid-template-columns:1fr}
+ .service-copy{padding:clamp(23px,6.1vw,38px) clamp(20px,5vw,32px) 0}
+ .service-copy h2{font-size:clamp(23px,6vw,34px);max-width:17em}
+ .service-copy .tag{font-size:clamp(10px,2.65vw,12px);letter-spacing:0;margin-bottom:1.1em}
+ .service-copy p{margin:1em 0 1.25em}
+ .service-copy .btn{min-height:48px;padding-inline:1.35em}
+ .service-art{height:clamp(205px,53vw,268px);margin-bottom:13px}
+ .service-art .pixel{left:15%;top:27%}
+ .charity .service-art{margin-top:10px}
+ .charity .service-art .pixel{left:16%}
+ .service-shortcuts{gap:6px}
+ .service-shortcuts button{font-size:15px}
+ #service-form .tag{font-size:10px;padding-right:42px}
+ #service-form .close{top:12px;right:12px}
+ #service-form .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ #service-form .btn{width:100%;padding:.85em .3em;font-size:14px}
+ #service-form .btn svg{display:none}
+}
+@media(max-width:419px){
+ #service-form{padding:18px}
+ #service-form .modes label{font-size:14px}
+ #service-form .btn{font-size:13px}
+ #service-form .modes span{padding-inline:3px}
+ #service-form textarea{min-height:84px}
+}
+@media(max-width:370px){
+ #service-form .modes label{font-size:13px}
+ #service-form h2{font-size:21px}
+ .service-copy h2{font-size:21px}
+ #menu nav a[href*="#"]{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.service-art img,.service-art .pixel,.service-shortcuts svg,.charity svg{animation:none!important}}
+
