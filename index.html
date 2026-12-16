@@ -481,7 +481,7 @@ img{max-width:100%;height:auto}
       <a href="#repair">Ремонт</a>
       <a href="#faq">Вопросы</a>
       <a href="#contacts">Контакты</a>
-      <span class="city"><i></i>Симферополь · с 9 до 19</span>
+      <span class="city"><i></i>Симферополь · Вт–Пт 9–18</span>
       <a class="btn btn-primary" href="#contacts">+7 (978) 287-31-04</a>
     </div>
   </div>
@@ -506,7 +506,7 @@ img{max-width:100%;height:auto}
         <div class="stats">
           <div class="stat"><b data-count="2026">2026</b><span>работаем с</span></div>
           <div class="stat"><b>3D</b><span>печать деталей</span></div>
-          <div class="stat"><b>9–19</b><span>ежедневно</span></div>
+          <div class="stat"><b>9–18</b><span>вт–пт</span></div>
         </div>
       </div>
       <div class="planet" id="planet">
@@ -708,7 +708,7 @@ img{max-width:100%;height:auto}
 <footer>
   <div class="wrap foot">
     <span class="logo"><span class="logo-img"><img src="img/logo.png" alt="Фикс Тайм" width="900" height="356"></span></span>
-    <span>Симферополь · ежедневно с 9 до 19 · +7 (978) 287-31-04</span>
+    <span>Симферополь · Вт–Пт 9:00–18:00 · +7 (978) 287-31-04</span>
   </div>
 </footer>
 </div>
@@ -869,7 +869,7 @@ const PHONE='+7 (978) 287-31-04';
 const box=document.getElementById('cities'), body=document.getElementById('officeBody');
 function show(i){ [...box.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j)); const [c,a]=CITIES[i];
   body.className=''; void body.offsetWidth; body.className='swap';
-  body.innerHTML=`<h3>Фикс Тайм — ${c}</h3><dl><dt>Адрес</dt><dd>${a}</dd><dt>Телефон</dt><dd id="ph">${PHONE}</dd><dt>Часы</dt><dd>Ежедневно с 9 до 19</dd></dl>
+  body.innerHTML=`<h3>Фикс Тайм — ${c}</h3><dl><dt>Адрес</dt><dd>${a}</dd><dt>Телефон</dt><dd id="ph">${PHONE}</dd><dt>Часы</dt><dd>Со вторника по пятницу с 9:00 до 18:00</dd></dl>
   <div class="actions"><button class="btn btn-primary" id="copy" type="button">Скопировать телефон</button><a class="btn btn-ghost" href="#faq">Как к нам отправить</a><span class="copied" id="cp" hidden>Скопировано</span></div>`;
   document.getElementById('copy').onclick=()=>{ const done=()=>{const s=document.getElementById('cp');s.hidden=false;setTimeout(()=>s.hidden=true,1600);};
     navigator.clipboard?.writeText(PHONE).then(done,()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('ph'));const s=getSelection();s.removeAllRanges();s.addRange(r);}); };
